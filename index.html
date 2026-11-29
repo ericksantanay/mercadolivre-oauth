@@ -1,1 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autorização Mercado Livre</title>
+</head>
+<body>
+    <h1>Autorização do Mercado Livre</h1>
 
+    <p id="mensagem">Verificando autorização...</p>
+
+    <textarea id="codigo" readonly></textarea>
+
+    <button id="copiar">Copiar código</button>
+
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
+
+        const code = parametros.get("code");
+        const erro = parametros.get("error");
+
+        const mensagem = document.getElementById("mensagem");
+        const campoCodigo = document.getElementById("codigo");
+        const botaoCopiar = document.getElementById("copiar");
+
+        if (code) {
+            mensagem.textContent = "Autorização recebida com sucesso!";
+            campoCodigo.value = code;
+        } else if (erro) {
+            mensagem.textContent = "Erro na autorização: " + erro;
+            botaoCopiar.disabled = true;
+        } else {
+            mensagem.textContent = "Nenhum código de autorização foi recebido.";
+            botaoCopiar.disabled = true;
+        }
+
+        botaoCopiar.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(campoCodigo.value);
+            mensagem.textContent = "Código copiado!";
+        });
+    </script>
+</body>
+</html>
